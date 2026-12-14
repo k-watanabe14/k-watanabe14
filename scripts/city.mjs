@@ -79,6 +79,7 @@ const RISE = 118;
 const X0 = 90;
 const Y0 = 160;
 let peakXY = [0, 0];
+let peakDone = 0;
 const blocks = [...days]
   .sort((p, q) => p.w + p.d - (q.w + q.d))
   .map(({ n, w, d, date }) => {
@@ -87,13 +88,19 @@ const blocks = [...days]
     const t = n > 0 ? Math.sqrt(n / max) : 0;
     const h = n > 0 ? 2.5 + t * RISE : 1.2;
     const c = n > 0 ? shade(t) : empty;
-    if (date === peak.date) peakXY = [x, y - h - 9];
+    if (date === peak.date) {
+      peakXY = [x, y - h - 9];
+      peakDone = w * 0.035 + 0.9;
+    }
     const top = [pt(x - S, y - h), pt(x, y - h - S / 2), pt(x + S, y - h), pt(x, y - h + S / 2)];
     const left = [pt(x - S, y - h), pt(x, y - h + S / 2), pt(x, y + S / 2), pt(x - S, y)];
     const right = [pt(x, y - h + S / 2), pt(x + S, y - h), pt(x + S, y), pt(x, y + S / 2)];
     return `<g class="b" style="animation-delay:${(w * 0.035).toFixed(2)}s"><polygon points="${left.join(' ')}" fill="${rgb(c, 0.5)}"/><polygon points="${right.join(' ')}" fill="${rgb(c, 0.72)}"/><polygon points="${top.join(' ')}" fill="${rgb(c)}"/></g>`;
   })
   .join('');
+
+// 頂点の丸は、いちばん高い棒が伸びきってから出す。
+const beaconDelay = `animation-delay:${peakDone.toFixed(2)}s,${(peakDone + 0.3).toFixed(2)}s`;
 
 // 最後の行で URL を1文字ずつ打つ。文字列の幅は textLength で固定する。
 const URL_TEXT = 'open https://kazumawatanabe.com';
@@ -171,12 +178,13 @@ ${ABOUT_EN.map((line, i) => `<text x="34" y="${ABOUT_Y + 202 + i * 18}" fill="#8
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="${esc(ABOUT_LABEL)}">
 <style>
 @keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes show{to{opacity:1}}
 @keyframes beacon{0%,100%{opacity:.3}50%{opacity:1}}
 .b{transform-box:fill-box;transform-origin:50% 100%;animation:rise .9s cubic-bezier(.2,.9,.2,1) both}
-.beacon{animation:beacon 1.6s ease-in-out infinite}
+.beacon{opacity:0;animation:show .3s ease-out forwards,beacon 1.6s ease-in-out .3s infinite}
 text{font-family:${MONO};font-size:13px}
 .ja{font-family:${JA}}
-@media (prefers-reduced-motion:reduce){.b,.beacon{animation:none}}
+@media (prefers-reduced-motion:reduce){.b,.beacon{animation:none}.beacon{opacity:1}}
 </style>
 <defs>
 <clipPath id="win"><rect width="${WIDTH}" height="${HEIGHT}" rx="12"/></clipPath>
@@ -191,8 +199,8 @@ text{font-family:${MONO};font-size:13px}
 <text x="${WIDTH / 2}" y="24.5" text-anchor="middle" fill="${C.dim}" style="font-size:12px">kazuma@watanabe: ~ — zsh</text>
 <text x="22" y="70"><tspan fill="${C.green}">kazuma@watanabe</tspan><tspan fill="${C.dim}"> ~ </tspan><tspan fill="${C.amber}">$</tspan><tspan fill="${C.text}"> contrib --3d --since ${first}</tspan></text>
 ${blocks}
-<circle class="beacon" cx="${peakXY[0].toFixed(1)}" cy="${peakXY[1].toFixed(1)}" r="3.5" fill="${C.amber}"/>
-<circle class="beacon" cx="${peakXY[0].toFixed(1)}" cy="${peakXY[1].toFixed(1)}" r="10" fill="none" stroke="${C.amber}"/>
+<circle class="beacon" style="${beaconDelay}" cx="${peakXY[0].toFixed(1)}" cy="${peakXY[1].toFixed(1)}" r="3.5" fill="${C.amber}"/>
+<circle class="beacon" style="${beaconDelay}" cx="${peakXY[0].toFixed(1)}" cy="${peakXY[1].toFixed(1)}" r="10" fill="none" stroke="${C.amber}"/>
 ${streakPanel}
 <text x="600" y="262" fill="${C.rule}">──────────────</text>
 ${info}
