@@ -1,3 +1,5 @@
+<a href="https://kazumawatanabe.com"><img src="./city.svg" alt="渡部和馬 / Kazuma Watanabe。AI コンサルティング・開発。この1年の contributions を立体の街にした絵" width="830"></a>
+
 # 渡部和馬 / Kazuma Watanabe
 
 AI コンサルティング・開発。要件やスコープが決まる前の構想から、提案、PoC、設計、開発まで対応します。

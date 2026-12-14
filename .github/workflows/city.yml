@@ -1,0 +1,27 @@
+name: city
+
+on:
+  schedule:
+    # 毎日 06:17（日本時間）
+    - cron: "17 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  city:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/city.mjs --login "${{ github.repository_owner }}" --out city.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add city.svg
+          git diff --cached --quiet || { git commit -m "草の街の絵を作り直す" && git push; }
