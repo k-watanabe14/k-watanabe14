@@ -1,6 +1,6 @@
 <a href="https://kazumawatanabe.com"><img src="./city.svg" alt="渡部和馬 / Kazuma Watanabe。AI コンサルティング・開発。この1年の contributions を立体の街にした絵" width="830"></a>
 
-```console
+```text
 $ cat about.md
 渡部和馬 / Kazuma Watanabe
 
