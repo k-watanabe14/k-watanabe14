@@ -144,7 +144,7 @@ ${recent}
 // 草の街の下で `glow about.md` を打ち、自己紹介を Markdown を表示した形で出す。
 const ABOUT_Y = 470;
 const OPEN_Y = 730;
-const ABOUT_JA = '要件やスコープが決まる前の構想から、提案、PoC、設計、開発まで対応可能です。';
+const ABOUT_JA = '要件やスコープが決まる前の構想から、提案、PoC、設計、開発まで対応できます。';
 const ABOUT_EN = ['AI consulting and development, from shaping the idea before requirements', 'and scope are set to proposals, PoCs, design and development.'];
 const ABOUT_LABEL = `渡部和馬 / Kazuma Watanabe。AI コンサルティング・開発。${ABOUT_JA}${ABOUT_EN.join(' ')} この1年の contributions ${total}、続けて書いている日数 ${streak}。`;
 const phaseColors = ['#59c2ff', '#7fd1c7', '#aad94c', '#d6c35a', '#e6b450'];

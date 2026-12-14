@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="830" height="760" viewBox="0 0 830 760" role="img" aria-label="渡部和馬 / Kazuma Watanabe。AI コンサルティング・開発。要件やスコープが決まる前の構想から、提案、PoC、設計、開発まで対応可能です。AI consulting and development, from shaping the idea before requirements and scope are set to proposals, PoCs, design and development. この1年の contributions 5786、続けて書いている日数 5。">
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="760" viewBox="0 0 830 760" role="img" aria-label="渡部和馬 / Kazuma Watanabe。AI コンサルティング・開発。要件やスコープが決まる前の構想から、提案、PoC、設計、開発まで対応できます。AI consulting and development, from shaping the idea before requirements and scope are set to proposals, PoCs, design and development. この1年の contributions 5786、続けて書いている日数 5。">
 <style>
 @keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes beacon{0%,100%{opacity:.3}50%{opacity:1}}
@@ -40,7 +40,7 @@ text{font-family:'JetBrains Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono
 <rect x="34" y="542" width="196" height="26" rx="4" fill="#59c2ff"/>
 <text x="46" y="560" class="ja" fill="#0a0e14" style="font-size:14px;font-weight:700">AI コンサルティング・開発</text>
 <rect x="34" y="586" width="56" height="26" rx="13" fill="none" stroke="#59c2ff"/><text x="62" y="604" text-anchor="middle" class="ja" fill="#59c2ff">構想</text><text x="102" y="604" text-anchor="middle" fill="#3a4350">→</text><rect x="114" y="586" width="56" height="26" rx="13" fill="none" stroke="#7fd1c7"/><text x="142" y="604" text-anchor="middle" class="ja" fill="#7fd1c7">提案</text><text x="182" y="604" text-anchor="middle" fill="#3a4350">→</text><rect x="194" y="586" width="58" height="26" rx="13" fill="none" stroke="#aad94c"/><text x="223" y="604" text-anchor="middle" class="ja" fill="#aad94c">PoC</text><text x="264" y="604" text-anchor="middle" fill="#3a4350">→</text><rect x="276" y="586" width="56" height="26" rx="13" fill="none" stroke="#d6c35a"/><text x="304" y="604" text-anchor="middle" class="ja" fill="#d6c35a">設計</text><text x="344" y="604" text-anchor="middle" fill="#3a4350">→</text><rect x="356" y="586" width="56" height="26" rx="13" fill="none" stroke="#e6b450"/><text x="384" y="604" text-anchor="middle" class="ja" fill="#e6b450">開発</text>
-<text x="34" y="646" class="ja" fill="#d9dee6" style="font-size:14px">要件やスコープが決まる前の構想から、提案、PoC、設計、開発まで対応可能です。</text>
+<text x="34" y="646" class="ja" fill="#d9dee6" style="font-size:14px">要件やスコープが決まる前の構想から、提案、PoC、設計、開発まで対応できます。</text>
 <text x="34" y="672" fill="#8a93a3" style="font-style:italic">AI consulting and development, from shaping the idea before requirements</text>
 <text x="34" y="690" fill="#8a93a3" style="font-style:italic">and scope are set to proposals, PoCs, design and development.</text>
 <text x="22" y="730"><tspan fill="#aad94c">kazuma@watanabe</tspan><tspan fill="#6c7380"> ~ </tspan><tspan fill="#e6b450">$</tspan></text>
