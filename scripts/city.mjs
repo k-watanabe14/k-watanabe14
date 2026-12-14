@@ -52,7 +52,7 @@ const peak = days.reduce((best, day) => (day.n > best.n ? day : best), days[0]);
 const first = days[0].date;
 
 const WIDTH = 830;
-const HEIGHT = 470;
+const HEIGHT = 760;
 const MONO = `'JetBrains Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace`;
 const JA = `'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif`;
 const C = {
@@ -141,7 +141,34 @@ const streakPanel = `<text x="600" y="102" fill="${C.blue}" font-weight="700">st
 ${recent}
 <text x="600" y="204" fill="${C.dim}" style="font-size:9px">last 14 days</text>`;
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="渡部和馬 / Kazuma Watanabe。AI コンサルティング・開発。この1年の contributions ${total}">
+// 草の街の下で `glow about.md` を打ち、自己紹介を Markdown を表示した形で出す。
+const ABOUT_Y = 470;
+const OPEN_Y = 730;
+const ABOUT_JA = '要件やスコープが決まる前の構想から、提案、PoC、設計、開発まで対応可能です。';
+const ABOUT_EN = ['AI consulting and development, from shaping the idea before requirements', 'and scope are set to proposals, PoCs, design and development.'];
+const ABOUT_LABEL = `渡部和馬 / Kazuma Watanabe。AI コンサルティング・開発。${ABOUT_JA}${ABOUT_EN.join(' ')} この1年の contributions ${total}、続けて書いている日数 ${streak}。`;
+const phaseColors = ['#59c2ff', '#7fd1c7', '#aad94c', '#d6c35a', '#e6b450'];
+let chipX = 34;
+const chips = ['構想', '提案', 'PoC', '設計', '開発']
+  .map((label, i) => {
+    const w = label === 'PoC' ? 58 : 56;
+    const chip = `<rect x="${chipX}" y="${ABOUT_Y + 116}" width="${w}" height="26" rx="13" fill="none" stroke="${phaseColors[i]}"/><text x="${chipX + w / 2}" y="${ABOUT_Y + 134}" text-anchor="middle" class="ja" fill="${phaseColors[i]}">${label}</text>` +
+      (i < 4 ? `<text x="${chipX + w + 12}" y="${ABOUT_Y + 134}" text-anchor="middle" fill="${C.rule}">→</text>` : '');
+    chipX += w + 24;
+    return chip;
+  })
+  .join('');
+const aboutBlock = `<text x="22" y="${ABOUT_Y}"><tspan fill="${C.green}">kazuma@watanabe</tspan><tspan fill="${C.dim}"> ~ </tspan><tspan fill="${C.amber}">$</tspan><tspan fill="${C.text}"> glow about.md</tspan></text>
+<rect x="34" y="${ABOUT_Y + 24}" width="4" height="34" fill="#f07178"/>
+<text x="50" y="${ABOUT_Y + 50}" class="ja" fill="#ffffff" style="font-size:26px;font-weight:700">渡部和馬</text>
+<text x="166" y="${ABOUT_Y + 50}" fill="${C.dim}" style="font-size:15px">/ Kazuma Watanabe</text>
+<rect x="34" y="${ABOUT_Y + 72}" width="196" height="26" rx="4" fill="${C.blue}"/>
+<text x="46" y="${ABOUT_Y + 90}" class="ja" fill="${C.window}" style="font-size:14px;font-weight:700">AI コンサルティング・開発</text>
+${chips}
+<text x="34" y="${ABOUT_Y + 176}" class="ja" fill="${C.text}" style="font-size:14px">${ABOUT_JA}</text>
+${ABOUT_EN.map((line, i) => `<text x="34" y="${ABOUT_Y + 202 + i * 18}" fill="#8a93a3" style="font-style:italic">${line}</text>`).join('\n')}`;
+
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="${esc(ABOUT_LABEL)}">
 <style>
 @keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes beacon{0%,100%{opacity:.3}50%{opacity:1}}
@@ -153,7 +180,7 @@ text{font-family:${MONO};font-size:13px}
 </style>
 <defs>
 <clipPath id="win"><rect width="${WIDTH}" height="${HEIGHT}" rx="12"/></clipPath>
-<clipPath id="typed"><rect x="${URL_X}" y="430" width="0" height="22"><animate attributeName="width" values="${typeValues}" dur="7s" calcMode="discrete" repeatCount="indefinite"/></rect></clipPath>
+<clipPath id="typed"><rect x="${URL_X}" y="${OPEN_Y - 16}" width="0" height="22"><animate attributeName="width" values="${typeValues}" dur="7s" calcMode="discrete" repeatCount="indefinite"/></rect></clipPath>
 <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".02"/></pattern>
 </defs>
 <g clip-path="url(#win)">
@@ -161,7 +188,7 @@ text{font-family:${MONO};font-size:13px}
 <rect width="${WIDTH}" height="40" fill="${C.bar}"/>
 <line x1="0" y1="40.5" x2="${WIDTH}" y2="40.5" stroke="${C.edge}"/>
 <circle cx="22" cy="20" r="6" fill="#ff5f57"/><circle cx="42" cy="20" r="6" fill="#febc2e"/><circle cx="62" cy="20" r="6" fill="#28c840"/>
-<text x="${WIDTH / 2}" y="24.5" text-anchor="middle" fill="${C.dim}" style="font-size:12px">kazuma@watanabe: ~ — contrib --3d</text>
+<text x="${WIDTH / 2}" y="24.5" text-anchor="middle" fill="${C.dim}" style="font-size:12px">kazuma@watanabe: ~ — zsh</text>
 <text x="22" y="70"><tspan fill="${C.green}">kazuma@watanabe</tspan><tspan fill="${C.dim}"> ~ </tspan><tspan fill="${C.amber}">$</tspan><tspan fill="${C.text}"> contrib --3d --since ${first}</tspan></text>
 ${blocks}
 <circle class="beacon" cx="${peakXY[0].toFixed(1)}" cy="${peakXY[1].toFixed(1)}" r="3.5" fill="${C.amber}"/>
@@ -171,9 +198,10 @@ ${streakPanel}
 ${info}
 <text x="600" y="378" fill="${C.dim}" style="font-size:11px">low → high</text>
 ${legend}
-<text x="22" y="446"><tspan fill="${C.green}">kazuma@watanabe</tspan><tspan fill="${C.dim}"> ~ </tspan><tspan fill="${C.amber}">$</tspan></text>
-<text x="${URL_X}" y="446" fill="${C.text}" textLength="${URL_W}" lengthAdjust="spacingAndGlyphs" clip-path="url(#typed)">${URL_TEXT}</text>
-<rect y="433" width="8" height="16" fill="${C.text}"><animate attributeName="x" values="${caretValues}" dur="7s" calcMode="discrete" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1s" calcMode="discrete" repeatCount="indefinite"/></rect>
+${aboutBlock}
+<text x="22" y="${OPEN_Y}"><tspan fill="${C.green}">kazuma@watanabe</tspan><tspan fill="${C.dim}"> ~ </tspan><tspan fill="${C.amber}">$</tspan></text>
+<text x="${URL_X}" y="${OPEN_Y}" fill="${C.text}" textLength="${URL_W}" lengthAdjust="spacingAndGlyphs" clip-path="url(#typed)">${URL_TEXT}</text>
+<rect y="${OPEN_Y - 13}" width="8" height="16" fill="${C.text}"><animate attributeName="x" values="${caretValues}" dur="7s" calcMode="discrete" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1s" calcMode="discrete" repeatCount="indefinite"/></rect>
 <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#scan)"/>
 </g>
 <rect x=".5" y=".5" width="${WIDTH - 1}" height="${HEIGHT - 1}" rx="12" fill="none" stroke="${C.edge}"/>
