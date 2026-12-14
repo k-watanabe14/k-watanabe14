@@ -117,6 +117,30 @@ const info = [
   .map(([color, key, value], i) => `<text x="600" y="${292 + i * 21}"><tspan fill="${color}">${key}</tspan><tspan fill="${C.text}">  ${esc(value)}</tspan></text>`)
   .join('');
 
+// 右上は連続記録。今日まだ書いていない日は、昨日までの連続を数える。
+const byDate = [...days].sort((p, q) => (p.date < q.date ? -1 : 1));
+let streak = 0;
+for (let i = byDate.length - 1; i >= 0; i -= 1) {
+  if (byDate[i].n > 0) streak += 1;
+  else if (i < byDate.length - 1) break;
+}
+let longest = 0;
+for (let i = 0, run = 0; i < byDate.length; i += 1) {
+  run = byDate[i].n > 0 ? run + 1 : 0;
+  longest = Math.max(longest, run);
+}
+const thisWeek = byDate.slice(-7).reduce((sum, day) => sum + day.n, 0);
+const recent = byDate
+  .slice(-14)
+  .map((day, i) => `<rect x="${600 + i * 14}" y="176" width="10" height="10" rx="2" fill="${rgb(day.n > 0 ? shade(Math.sqrt(day.n / max)) : empty)}"/>`)
+  .join('');
+const streakPanel = `<text x="600" y="102" fill="${C.blue}" font-weight="700">streak</text>
+<text x="600" y="150" fill="${C.amber}" style="font-size:40px;font-weight:700">${streak}</text>
+<text x="${610 + String(streak).length * 25}" y="150" fill="${C.text}">${streak === 1 ? 'day' : 'days'} in a row</text>
+<text x="600" y="168" fill="${C.dim}" style="font-size:11px">longest ${longest} · this week ${thisWeek.toLocaleString('en-US')}</text>
+${recent}
+<text x="600" y="204" fill="${C.dim}" style="font-size:9px">last 14 days</text>`;
+
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="渡部和馬 / Kazuma Watanabe。AI コンサルティング・開発。この1年の contributions ${total}">
 <style>
 @keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
@@ -142,11 +166,7 @@ text{font-family:${MONO};font-size:13px}
 ${blocks}
 <circle class="beacon" cx="${peakXY[0].toFixed(1)}" cy="${peakXY[1].toFixed(1)}" r="3.5" fill="${C.amber}"/>
 <circle class="beacon" cx="${peakXY[0].toFixed(1)}" cy="${peakXY[1].toFixed(1)}" r="10" fill="none" stroke="${C.amber}"/>
-<text x="600" y="110"><tspan fill="${C.blue}" font-weight="700">kazuma</tspan><tspan fill="${C.text}">@</tspan><tspan fill="${C.blue}" font-weight="700">watanabe</tspan></text>
-<text x="600" y="131" fill="${C.rule}">──────────────</text>
-<text x="600" y="156" class="ja" fill="${C.text}" style="font-size:14px">渡部和馬</text>
-<text x="600" y="180" class="ja" fill="${C.text}">AI コンサルティング・開発</text>
-<text x="600" y="203" class="ja" fill="${C.dim}" style="font-size:12px">構想 → 提案 → PoC → 設計 → 開発</text>
+${streakPanel}
 <text x="600" y="262" fill="${C.rule}">──────────────</text>
 ${info}
 <text x="600" y="378" fill="${C.dim}" style="font-size:11px">low → high</text>
