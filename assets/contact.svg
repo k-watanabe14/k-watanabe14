@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="48" viewBox="0 0 200 48" role="img" aria-label="お問い合わせ">
+<style>.m{font-family:'JetBrains Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:14px}.j{font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif;font-size:11px}@keyframes c{50%{opacity:0}}.k{animation:c 1s step-end infinite}@media (prefers-reduced-motion:reduce){.k{animation:none}}</style>
+<rect x=".5" y=".5" width="199" height="47" rx="10" fill="#0a0e14" stroke="#1f2630"/>
+<text class="m" x="16" y="22"><tspan fill="#aad94c">❯</tspan><tspan fill="#d9dee6" dx="8">~/contact</tspan></text>
+<text class="j" x="16" y="38" fill="#6c7380">お問い合わせ</text>
+<rect class="k" x="178" y="17" width="7" height="14" fill="#59c2ff"/>
+</svg>
