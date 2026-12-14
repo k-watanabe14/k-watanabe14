@@ -1,15 +1,6 @@
 <a href="https://kazumawatanabe.com"><img src="./city.svg" alt="渡部和馬 / Kazuma Watanabe。AI コンサルティング・開発。この1年の contributions を立体の街にした絵" width="830"></a>
 
-```text
-$ cat about.md
-渡部和馬 / Kazuma Watanabe
-
-AI コンサルティング・開発。
-要件やスコープが決まる前の構想から、提案、PoC、設計、開発まで対応します。
-
-AI consulting and development, from shaping the idea before
-requirements and scope are set to proposals, PoCs, design and development.
-```
+<img src="./assets/about.svg" alt="渡部和馬 / Kazuma Watanabe。AI コンサルティング・開発。要件やスコープが決まる前の構想から、提案、PoC、設計、開発まで対応可能です。AI consulting and development, from shaping the idea before requirements and scope are set to proposals, PoCs, design and development." width="830">
 
 <p>
 <a href="https://kazumawatanabe.com"><img src="./assets/site.svg" alt="サイト / Website" width="200" height="48"></a>
